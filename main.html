@@ -2,21 +2,49 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <title>ST FONTIZER // GLYPH FORGE</title>
 </head>
 
-<body>
-    <div class="background-solid"></div>
-    <label for="textInput" class="most-text">Type something:</label>
-    <textarea id="textInput" style="width: 300px; height: 100px;"></textarea>
-    <label id="warning-message"><span>Error Message</span></label>
-    <div>
-        <button onclick="writeText()" class="button button-biug">Write</button>
-        <button onclick="toggleBold()" class="button">Toggle Bold</button>
-        <button onclick="toggleTranslate()" class="button">Toggle Translate</button>
-    </div>
-    <div id="output"></div>
+<body class="main-page">
+    <canvas id="forge-webgl" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <main class="forge-shell">
+        <section class="input-panel">
+            <header class="main-header">
+                <p class="kicker">translation pit</p>
+                <label for="textInput" class="most-text">Summon text</label>
+                <p class="subtitle">Desktop: split console | Mobile: stacked ritual flow</p>
+            </header>
+
+            <textarea id="textInput" placeholder="Type your phrase and shatter language..."></textarea>
+            <label id="warning-message"><span>Error Message</span></label>
+
+            <div class="controls">
+                <button onclick="writeText()">FORGE</button>
+                <button onclick="toggleBold()">HEAVY WEIGHT</button>
+                <button onclick="toggleTranslate()">ANNOTATE</button>
+                <button id="copyBtn" type="button">COPY PLAIN</button>
+            </div>
+
+            <div class="micro-stats">
+                <span id="charCount">0 chars</span>
+                <a class="back-link" href="index.html">⟵ reboot intro</a>
+            </div>
+        </section>
+
+        <section class="output-panel">
+            <h2>ST GLYPH OUTPUT</h2>
+            <div id="output"></div>
+        </section>
+    </main>
+
+    <script type="module" src="main-visuals.js"></script>
     <script src="script.js"></script>
 </body>
 

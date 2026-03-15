@@ -1,281 +1,303 @@
 @font-face {
     font-family: "SleepToken";
     src: url("SleepToken_v111.ttf");
-    font-weight: normal;
-    font-style: normal;
 }
 
 @font-face {
-    font-family: 'LokiRegular';
-    src: url('Loki-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+    font-family: "LokiRegular";
+    src: url("Loki-Regular.ttf") format("truetype");
 }
 
 @font-face {
-    font-family: 'BoxedRunes';
-    src: url('AngarsRunes_PERSONAL.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+    font-family: "BoxedRunes";
+    src: url("AngarsRunes_PERSONAL.ttf") format("truetype");
 }
 
-button {
-    padding: 10px 20px;
-    font-family: 'LokiRegular';
-    font-size: 18px;
-    color: #fff;
-    background-color: #494949;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-top: 10px;
-    margin-bottom: 15px;
+:root {
+    --bg: #050408;
+    --ink: #eae3ef;
+    --sub: #aa9eb3;
+    --shock: #c200ff;
+    --teal: #00ffe1;
+    --danger: #ff3d73;
 }
 
-button:hover {
-    background-color: #50035f;
-}
-
-/* Big Button styling */
-.button-big {
-    font-size: 24px;
-    /* Adjust the font size as needed for your big button */
-}
-
-.button-big:hover {
-    background-color: #2980b9;
-}
-
-.glyphs {
-    font-family: "SleepToken";
-    font-size: 23px;
-}
-
-.most-text {
-    font-family: 'BoxedRunes';
-    font-size: 48px;
-    margin-bottom: -0.5em;
-    /* Adjust the font size as needed */
-}
-
-.button-text-small {
-    font-family: 'BoxedRunes';
-    font-size: 18px;
+* {
+    box-sizing: border-box;
 }
 
 body {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    font-family: 'MS Gothic', sans-serif;
-    line-height: 1.5;
-    margin: 45px;
-    overflow-x: auto;
-    white-space: nowrap;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background: radial-gradient(circle at 10% 10%, #2f103f 0%, transparent 30%),
+        radial-gradient(circle at 80% 80%, #123237 0%, transparent 28%),
+        #08070c;
+    font-family: "LokiRegular", system-ui, sans-serif;
 }
 
-.grid td {
-    padding-right: 65px;
+#intro-webgl,
+#forge-webgl {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+}
+
+.scanlines,
+.vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.scanlines {
+    z-index: -2;
+    opacity: 0.2;
+    background: repeating-linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.08) 0,
+            rgba(255, 255, 255, 0.08) 1px,
+            transparent 1px,
+            transparent 4px);
+}
+
+.vignette {
+    z-index: -1;
+    background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.landing-page {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.boot-shell {
+    width: min(900px, 95vw);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(170deg, rgba(12, 9, 14, 0.88), rgba(7, 7, 10, 0.82));
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.55), 0 0 60px rgba(194, 0, 255, 0.2);
+    padding: clamp(1rem, 5vw, 3rem);
     text-align: center;
 }
 
-#warning-message {
-    color: red;
-    font-weight: bold;
-    display: none;
+.boot-tag,
+.kicker,
+.subtitle {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--sub);
 }
 
-/* styles.css */
+.hero-title {
+    margin: 0.6rem 0;
+    font-family: "SleepToken", sans-serif;
+    font-size: clamp(2.6rem, 10vw, 6rem);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 12px rgba(194, 0, 255, 0.55), 0 0 35px rgba(0, 255, 225, 0.25);
+}
+
+.hero-subtitle {
+    margin: 0 0 1.4rem;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+}
+
+.terminal-panel {
+    text-align: left;
+    margin: 0 auto 1.4rem;
+    width: min(620px, 100%);
+    padding: 1rem;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.terminal-panel p {
+    margin: 0.3rem 0;
+    font-family: "Courier New", monospace;
+    color: #d8d2dd;
+}
+
+.terminal-panel span {
+    color: var(--teal);
+}
+
+.styled-link {
+    display: inline-block;
+    padding: 0.9rem 1.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+    font-family: "SleepToken", sans-serif;
+    letter-spacing: 0.1em;
+    background: linear-gradient(120deg, rgba(194, 0, 255, 0.35), rgba(0, 255, 225, 0.2));
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.styled-link:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 16px rgba(0, 255, 225, 0.45), 0 0 25px rgba(194, 0, 255, 0.4);
+}
+
+.main-page {
+    padding: clamp(0.8rem, 2vw, 1.4rem);
+}
+
+.forge-shell {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 1rem;
+}
+
+.input-panel,
+.output-panel {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(180deg, rgba(12, 10, 14, 0.9), rgba(7, 8, 10, 0.82));
+    box-shadow: inset 0 0 55px rgba(255, 255, 255, 0.03), 0 0 36px rgba(0, 0, 0, 0.35);
+    padding: 1rem;
+}
+
+.most-text {
+    display: block;
+    font-family: "BoxedRunes", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 0;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(0, 0, 0, 0.45);
+    color: #f8f4ff;
+    padding: 0.8rem;
+    resize: vertical;
+    font-size: 1rem;
+}
+
+textarea.error {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 2px rgba(255, 61, 115, 0.2);
+}
+
+textarea.correct {
+    border-color: var(--teal);
+}
+
+.controls {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+button {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: linear-gradient(180deg, #3b3443, #211c27);
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    font-family: "LokiRegular", sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+}
+
+button:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 12px rgba(0, 255, 225, 0.35);
+}
+
+.micro-stats {
+    margin-top: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--sub);
+}
+
+.back-link {
+    color: var(--teal);
+    text-decoration: none;
+}
+
+#warning-message {
+    margin-top: 0.5rem;
+    margin-bottom: 0.2rem;
+    display: none;
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.output-panel h2 {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: #e6d8f4;
+}
+
+#output {
+    min-height: 360px;
+    overflow: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.7rem;
+}
+
+.grid td {
+    padding-right: 38px;
+    text-align: center;
+}
+
+.glyphs {
+    font-family: "SleepToken", sans-serif;
+    font-size: 24px;
+}
+
+.glitch-text {
+    visibility: hidden;
+}
+
+.glitch-text.visible {
+    visibility: visible;
+}
+
 @keyframes glitch {
-    0% {
-        font-family: "LokiRegular";
-    }
-
-    20% {
-        font-family: 'Wingdings', sans-serif;
-    }
-
-    40% {
-        font-family: 'Georgia', serif;
-    }
-
-    60% {
-        font-family: 'Impact', sans-serif;
-    }
-
-    80% {
-        font-family: 'Comic Sans MS', cursive;
-        /* Add another font */
-        src: local('Comic Sans MS');
-    }
-
-    100% {
-        font-family: "SleepToken";
-    }
+    0% { transform: translateX(0); filter: hue-rotate(0deg); }
+    25% { transform: translateX(-2px); filter: hue-rotate(45deg); }
+    50% { transform: translateX(3px); filter: hue-rotate(120deg); }
+    75% { transform: translateX(-1px); filter: hue-rotate(250deg); }
+    100% { transform: translateX(0); filter: hue-rotate(360deg); }
 }
 
 .glitch-char {
     display: inline-block;
-    animation: glitch 1s forwards;
-    /* Play the animation once and stay on the final frame */
+    animation: glitch 0.75s forwards;
 }
 
-.multi-line {
-    white-space: pre-line;
-}
-
-.glitch-text {
-    font-family: "LokiRegular";
-    src: url("LokiRegular-Black.ttf");
-    font-size: 24px;
-    /* Set the initial font */
-    visibility: hidden;
-    opacity: 1;
-    transition: opacity 0.5s ease;
-    /* Add a smooth transition effect for opacity */
-}
-
-.glitch-text.visible {
-    opacity: 1;
-    visibility: visible;
-}
-
-.styled-link {
-    font-family: "SleepToken";
-    text-decoration: none;
-    color: #012944;
-    /* Set your preferred text color */
-    font-weight: bold;
-    font-size: 18px;
-    /* Adjust font size as needed */
-    transition: color 0.3s ease;
-    /* Remove border-bottom transition */
-    writing-mode: vertical-rl;
-    /* vertical right-to-left */
-    text-orientation: upright;
-    /* upright orientation */
-}
-
-.styled-link:hover {
-    color: #422b77;
-    /* Change text color on hover */
-    border-bottom: 2px solid #2c3e50;
-    /* Change underline color on hover */
-}
-
-/* Add this section to your existing styles.css file */
-.attribution {
-    position: fixed;
-    bottom: 10px;
-    left: 10px;
-    font-size: 12px;
-    color: #555;
-}
-
-/* Add this section to your existing styles.css file */
-
-:root {
-    --background-opacity: 0.555;
-    /* Define the variable with the desired opacity value */
-}
-
-/* Background animation */
-/* styles.css */
-.background-animation {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('vintage-grunge-paper-background.jpg');
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    /* Initially set opacity to 0 for the fade-in effect */
-    z-index: -1;
-    /* Set a lower z-index to place it below other elements */
-}
-
-.background-animation.fade-in {
-    animation: fadeIn 2s ease-in-out forwards;
-    /* Apply the fade-in animation when the fade-in class is added */
-}
-
-.background-solid {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('vintage-grunge-paper-background.jpg');
-    background-size: cover;
-    background-position: center;
-    opacity: var(--background-opacity);
-    z-index: -1;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
+@media (max-width: 980px) {
+    .forge-shell {
+        grid-template-columns: 1fr;
     }
 
-    to {
-        opacity: var(--background-opacity);
-    }
-}
-
-/* FROM CODEPEN IO */
-textarea {
-        width: 86%;
-        height: 2.5em;
-        margin: .75em;
-        border-radius: 1em;
-        border: none;
-        /* Change the alpha value on the background to get more or less transparency*/
-        background: rgba(255, 255, 255, .9);
-        /* Like a lot or shadow? Add it! */
-        box-shadow: inset 0 .10em .10em rgba(0, 0, 0, .8);
-        padding-bottom: 1em;
-        color: rgba(0, 0, 0, .65);
-        font-family: "Helvetica", Arial, sans-serif;
-        font-size: 100%;
+    .output-panel {
+        min-height: 320px;
     }
 
-textarea.error {
-    box-shadow:
-        inset 0 .05em .10em rgba(0, 0, 0, .8),
-        0 0 .20em rgba(150, 0, 0, .5);
-    color: rgba(150, 0, 0, .5);
-}
-
-textarea.correct {
-    box-shadow:
-        inset 0 .05em .10em rgba(0, 0, 0, .8),
-        0 0 .20em rgba(0, 200, 0, .8);
-    color: rgba(0, 70, 0, .8);
-}
-
-#warning-message {
-    height: auto;
-    min-width: 38%;
-    /* Adjust the width as needed */
-    border-radius: .25em;
-    background: rgba(255, 255, 255, .5);
-    display: none;
-    /* Initially hide the warning message */
-    line-height: 2.7em;
-    text-align: center;
-    border: .25em solid rgba(150, 0, 0, .5);
-    border-radius: .5em;
-    font-family: "LokiRegular";
-    font-weight: bold;
-    color: rgba(150, 0, 0, .75);
-    z-index: 100;
-    opacity: 0;
-    overflow: hidden;
-    transition: height 0.3s ease;
-    /* Add transition for smooth height change */
-    position: relative;
-    /* Add position relative */
+    .micro-stats {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+    }
 }

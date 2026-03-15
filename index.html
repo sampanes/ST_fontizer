@@ -1,26 +1,33 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>Introduction</title>
-    <link rel="stylesheet" href="styles.css"> <!-- Link to your CSS file -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST FONTIZER // BOOT SEQUENCE</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
-    <div class="background-animation"></div>
-    <p class="glitch-text" data-text="Welcome to the ST Tool"></p>
-    <p class="glitch-text" data-text="Redirecting to the translator:"></p>
-    <a href='main.html' class="styled-link">The Translator</a>
+<body class="landing-page">
+    <canvas id="intro-webgl" aria-hidden="true"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
 
-        <!-- Attribution for the background image -->
-        <p class="attribution">
-            Image by <a
-                href="https://www.freepik.com/free-photo/vintage-grunge-paper-background_5405364.htm#query=papyrus%20background&position=1&from_view=keyword&track=ais&uuid=892e1194-3caa-415b-827d-f65af5bec383"
-                target="_blank" rel="noopener">kjpargeter</a> on Freepik
-        </p>
+    <main class="boot-shell">
+        <p class="boot-tag">SECTOR_13 :: NU-METAL RUNE ENGINE</p>
+        <h1 class="glitch-text hero-title" data-text="ST FONTIZER"></h1>
+        <p class="glitch-text hero-subtitle" data-text="ritual compiler online"></p>
 
+        <div class="terminal-panel">
+            <p><span>&gt;</span> link integrity ........ <strong>stable</strong></p>
+            <p><span>&gt;</span> glyph channel .......... <strong>armed</strong></p>
+            <p><span>&gt;</span> language corruption .... <strong>intentional</strong></p>
+        </div>
+
+        <a href="main.html" class="styled-link">ENTER FORGE</a>
+    </main>
+
+    <script type="module" src="intro-visuals.js"></script>
     <script src="index.js"></script>
 </body>
 
